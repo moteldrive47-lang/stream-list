@@ -18,7 +18,6 @@ export default function Home() {
     };
 
     setItems((prev) => [...prev, newItem]);
-    console.log('Added item:', newItem);
     setInputValue('');
   };
 
@@ -48,25 +47,58 @@ export default function Home() {
     setEditText('');
   };
 
+  const handleEditKeyDown = (e, id) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleSaveEdit(id);
+    } else if (e.key === 'Escape') {
+      setEditingId(null);
+      setEditText('');
+    }
+  };
+
   const handleDelete = (id) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
   return (
     <div style={{ maxWidth: '600px', margin: '30px auto', padding: '20px' }}>
-      <h1>Welcome to EZTechMovie StreamList</h1>
-      <p>Add movies or shows to your list, mark them complete, edit, or delete.</p>
+      <h1 style={{ lineHeight: '1.25', marginBottom: '12px' }}>
+        Welcome to EZTechMovie StreamList
+      </h1>
+      <p style={{ marginBottom: '20px' }}>
+        Add movies or shows to your list, mark them complete, edit, or delete.
+      </p>
 
-      <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
+      <form
+        onSubmit={handleSubmit}
+        style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}
+      >
         <input
           type="text"
+          aria-label="Movie or show title"
           placeholder="Enter a movie or show..."
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           style={{ flex: 1, padding: '10px' }}
         />
-        <button type="submit" style={{ padding: '10px 16px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
-          <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>add</span>
+        <button
+          type="submit"
+          style={{
+            padding: '10px 16px',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px',
+          }}
+        >
+          <span
+            className="material-symbols-outlined"
+            aria-hidden="true"
+            style={{ fontSize: '18px' }}
+          >
+            add
+          </span>
           Add
         </button>
       </form>
@@ -79,7 +111,7 @@ export default function Home() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '10px',
+              padding: '10px 14px',
               marginBottom: '8px',
               border: '1px solid #ccc',
               borderRadius: '6px',
@@ -89,14 +121,25 @@ export default function Home() {
               <div style={{ display: 'flex', gap: '8px', flex: 1 }}>
                 <input
                   type="text"
+                  aria-label="Edit movie or show title"
                   value={editText}
                   onChange={(e) => setEditText(e.target.value)}
+                  onKeyDown={(e) => handleEditKeyDown(e, item.id)}
+                  autoFocus
                   style={{ flex: 1, padding: '6px' }}
                 />
-                <button type="button" onClick={() => handleSaveEdit(item.id)} style={{ cursor: 'pointer' }}>
+                <button
+                  type="button"
+                  onClick={() => handleSaveEdit(item.id)}
+                  style={{ cursor: 'pointer', padding: '6px 10px' }}
+                >
                   Save
                 </button>
-                <button type="button" onClick={() => setEditingId(null)} style={{ cursor: 'pointer' }}>
+                <button
+                  type="button"
+                  onClick={() => setEditingId(null)}
+                  style={{ cursor: 'pointer', padding: '6px 10px' }}
+                >
                   Cancel
                 </button>
               </div>
@@ -105,6 +148,7 @@ export default function Home() {
                 <span
                   style={{
                     flex: 1,
+                    textAlign: 'left',
                     textDecoration: item.completed ? 'line-through' : 'none',
                     opacity: item.completed ? 0.6 : 1,
                   }}
@@ -116,28 +160,37 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() => handleToggleComplete(item.id)}
+                    aria-label={`Mark ${item.text} as ${item.completed ? 'incomplete' : 'complete'}`}
                     title="Complete"
                     style={{ cursor: 'pointer', background: 'none', border: 'none' }}
                   >
-                    <span className="material-symbols-outlined">check_circle</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      check_circle
+                    </span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleStartEdit(item)}
+                    aria-label={`Edit ${item.text}`}
                     title="Edit"
                     style={{ cursor: 'pointer', background: 'none', border: 'none' }}
                   >
-                    <span className="material-symbols-outlined">edit</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      edit
+                    </span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleDelete(item.id)}
+                    aria-label={`Delete ${item.text}`}
                     title="Delete"
                     style={{ cursor: 'pointer', background: 'none', border: 'none' }}
                   >
-                    <span className="material-symbols-outlined">delete</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      delete
+                    </span>
                   </button>
                 </div>
               </>
